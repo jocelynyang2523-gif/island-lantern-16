@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="jojo 和铮铮的 16 级灯牌纪念邀请函">
+<meta name="theme-color" content="#e7f4e5">
+<title>jojo × 铮铮｜小岛点灯仪式</title>
+<style>
+:root {
+  color-scheme: light;
+  font-family: Nunito, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  color: #543d28;
+  background: #e7f4e5;
+  --cream: #fff9e7;
+  --green: #316448;
+  --outline: #c9a976;
+  --muted: #6c5945;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: clamp(12px, 4vw, 34px);
+  background:
+    radial-gradient(circle at 20% 18%, #fff9d7 0, transparent 40%),
+    radial-gradient(circle at 95% 90%, #a9ded0 0, transparent 52%),
+    repeating-linear-gradient(115deg, #ffffff18 0 2px, transparent 2px 16px),
+    #deeedb;
+}
+main {
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  align-items: center;
+  width: min(100%, 620px);
+  min-height: min(730px, calc(100svh - 30px));
+  padding: clamp(23px, 6vw, 62px) clamp(19px, 7vw, 62px);
+  text-align: center;
+  border: 2px solid var(--outline);
+  border-radius: 30px 37px 33px 25px;
+  background: radial-gradient(circle at 50% 28%, #fffefa, var(--cream) 72%);
+  box-shadow: 0 8px 0 #8b79412d, 0 24px 75px #4f756d2b;
+}
+main::before {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border: 1px dashed #d8bf91;
+  border-radius: 22px 29px 25px 17px;
+  pointer-events: none;
+  z-index: -1;
+}
+.stars, canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.stars { z-index: -1; }
+.stars i { position: absolute; border-radius: 40%; background: #b2cb90; }
+canvas { z-index: 2; }
+section { grid-area: 1 / 1; min-width: 0; }
+section:not([hidden]) { animation: arrive .4s ease-out both; }
+@keyframes arrive {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.kicker {
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 6px 15px;
+  border: 1px solid #9db787;
+  border-radius: 40px;
+  background: #e4efd2;
+  font-size: .875rem;
+  font-weight: 750;
+  color: var(--green);
+}
+h1, h2 {
+  margin: 0;
+  font-size: clamp(1.9rem, 8vw, 3.1rem);
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: .025em;
+  color: #654222;
+}
+h1:focus, h2:focus { outline: none; }
+.names { margin: 15px 0 7px; font-size: 1.16rem; font-weight: 800; color: var(--green); letter-spacing: .05em; }
+.note { margin: 5px 0 23px; color: var(--muted); line-height: 1.65; }
+button {
+  min-height: 48px;
+  border-radius: 30px;
+  border: 1px solid #568562;
+  padding: 10px 23px;
+  color: #244d38;
+  background: #cce8ad;
+  box-shadow: 0 4px 0 #568562;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+button:hover { background: #dff0b9; transform: translateY(-1px); }
+button:active { transform: translateY(2px); box-shadow: 0 2px 0 #568562; }
+button:focus-visible { outline: 3px solid #855f27; outline-offset: 5px; }
+button:disabled { cursor: default; opacity: .64; transform: none; }
+.quiet { background: transparent; box-shadow: none; border-color: transparent; text-decoration: underline; text-underline-offset: 4px; }
+.quiet:hover, .quiet:active { background: #e6efd4; box-shadow: none; }
+.actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 9px 10px; }
+.emblem {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(100%, 322px);
+  height: clamp(172px, 50vw, 240px);
+  margin: 17px auto 9px;
+}
+.island {
+  position: absolute;
+  inset: 12% 2% 1%;
+  overflow: hidden;
+  border: 2px solid #9cb89a;
+  border-radius: 47% 51% 38% 41% / 47% 45% 43% 42%;
+  background: linear-gradient(#d5efe0 0 61%, #adddd0 61% 100%);
+  transform: rotate(-3deg);
+}
+.island::before {
+  content: "";
+  position: absolute;
+  inset: 61% 10% 10%;
+  border-radius: 48% 48% 49% 44%;
+  background: #a8ca72;
+  box-shadow: 0 8px 0 #e8c18a, 0 15px 0 #7ebeb0;
+}
+.island::after {
+  content: "";
+  position: absolute;
+  width: 17%;
+  height: 6%;
+  top: 28%;
+  left: 12%;
+  border-radius: 50px;
+  background: #fffdf0;
+  box-shadow: 143px 16px 0 3px #fffdf0, 17px -7px 0 -1px #fffdf0;
+}
+.number {
+  position: relative;
+  display: grid;
+  place-items: center;
+  margin-top: -13px;
+  width: clamp(82px, 27vw, 124px);
+  aspect-ratio: .98;
+  border: 2px solid #a66338;
+  border-radius: 25% 25% 31% 31%;
+  background: repeating-linear-gradient(90deg, #ffc278 0 20%, #f6ad65 21% 25%);
+  color: #644225;
+  font-size: clamp(2.85rem, 12vw, 4.7rem);
+  line-height: 1;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  transform: rotate(5deg);
+  box-shadow: 0 6px 0 #9265433d, 0 0 0 6px #ffe8ab91;
+}
+.number::before, .number::after {
+  content: "";
+  position: absolute;
+  left: 19%;
+  right: 19%;
+  height: 8px;
+  border-radius: 3px;
+  background: #aa744a;
+}
+.number::before { top: -8px; }
+.number::after { bottom: -7px; }
+.dormant .number { background: #d9cbad; color: #594f40; border-color: #877358; box-shadow: 0 6px 0 #9265433d; }
+.lit .number { box-shadow: 0 6px 0 #9265433d, 0 0 0 9px #fff3be, 0 0 48px 8px #ffbe62; }
+.letter-paper {
+  text-align: left;
+  margin: 17px auto;
+  padding: 15px clamp(13px, 5vw, 22px);
+  background: #fffdf1;
+  border: 1px solid #c9aa77;
+  border-radius: 7px 7px 15px 7px;
+  line-height: 1.7;
+}
+.letter-paper p { margin: 0 0 10px; }
+.letter-paper .signature { margin: 0; text-align: right; color: var(--green); font-weight: 750; }
+.letter-heading { margin-top: 17px; font-size: clamp(1.6rem, 6vw, 2.5rem); }
+.ticket {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  margin: 0 auto 14px;
+  border: 1px solid #b9854a;
+  border-radius: 12px;
+  text-align: left;
+  background: #f8dc99;
+  color: #5b3b22;
+}
+.ticket-copy { display: grid; gap: 3px; padding: 10px 13px; }
+.ticket-copy small { font-size: .875rem; }
+.ticket-level { border-left: 2px dashed #b9854a; padding: 8px 12px; font-size: 2rem; font-weight: 900; }
+[hidden] { display: none !important; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; }
+}
+</style>
+</head>
+<body>
+<main aria-label="16 级灯牌纪念邀请函">
+  <div class="stars" aria-hidden="true"></div>
+  <canvas aria-hidden="true"></canvas>
+  <section id="cover">
+    <p class="kicker">16 级灯牌纪念</p>
+    <div class="emblem" aria-hidden="true"><div class="island"></div><span class="number">16</span></div>
+    <h1>小岛点灯仪式</h1>
+    <p class="names">jojo × 铮铮</p>
+    <p class="note">铮铮，小岛上给你留了一盏灯。</p>
+    <button type="button" id="open">拆开请柬</button>
+  </section>
+  <section id="ceremony" hidden>
+    <p class="kicker">jojo × 铮铮</p>
+    <div class="emblem dormant" id="lamp" aria-hidden="true"><div class="island"></div><span class="number" id="number">15</span></div>
+    <h2 id="ceremony-title" tabindex="-1">一起点亮灯牌</h2>
+    <p class="note" id="ceremony-note">铮铮，准备好一起倒数了吗？</p>
+    <div class="actions">
+      <button type="button" id="light">开始倒数</button>
+      <button type="button" id="read" hidden>打开给铮铮的信</button>
+    </div>
+  </section>
+  <section id="letter" hidden>
+    <p class="kicker">jojo × 铮铮</p>
+    <h2 class="letter-heading" tabindex="-1">铮铮，给你的一封信</h2>
+    <div class="letter-paper">
+      <p>铮铮，</p>
+      <p>想把这盏亮到 16 级的灯留个纪念。以后再看到这个数字，我就会想起今天，还有这份专门做给你的邀请函。</p>
+      <p>谢谢你，让我看到这盏灯的时候，会想到你。我还给我们留了一张小票，铮铮，我想跟你一起把今天存下来。</p>
+      <p class="signature">jojo</p>
+    </div>
+    <div class="ticket" aria-label="jojo 和铮铮的 16 级纪念票">
+      <div class="ticket-copy"><strong>小岛点灯纪念票</strong><small>jojo × 铮铮</small></div>
+      <span class="ticket-level">16</span>
+    </div>
+    <div class="actions">
+      <button type="button" id="save-ticket">保存纪念票</button>
+      <button type="button" class="quiet" id="replay">再点亮一次</button>
+    </div>
+  </section>
+  <p class="sr-only" id="status" role="status" aria-live="polite"></p>
+</main>
+<script>
+const panels = Array.from(document.querySelectorAll("section"));
+const lamp = document.getElementById("lamp");
+const number = document.getElementById("number");
+const title = document.getElementById("ceremony-title");
+const note = document.getElementById("ceremony-note");
+const status = document.getElementById("status");
+const light = document.getElementById("light");
+const read = document.getElementById("read");
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+function show(id) {
+  for (const panel of panels) panel.hidden = panel.id !== id;
+  if (id !== "cover") document.querySelector("#" + id + " h2").focus();
+}
+
+const starField = document.querySelector(".stars");
+for (let index = 0; index < 42; index++) {
+  const star = document.createElement("i");
+  const size = 1 + (index % 4) * .48;
+  star.style.left = (7 + (index * 37 % 89)) + "%";
+  star.style.top = (4 + (index * 23 % 92)) + "%";
+  star.style.width = star.style.height = size + "px";
+  star.style.opacity = String(.23 + (index % 5) * .14);
+  starField.append(star);
+}
+
+const canvas = document.querySelector("canvas");
+const context = canvas.getContext("2d");
+function celebrate() {
+  if (reducedMotion.matches || !context) return;
+  const {width, height} = canvas.getBoundingClientRect();
+  const scale = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = width * scale;
+  canvas.height = height * scale;
+  context.scale(scale, scale);
+  const lampBounds = lamp.getBoundingClientRect();
+  const canvasBounds = canvas.getBoundingClientRect();
+  const center = lampBounds.top + lampBounds.height / 2 - canvasBounds.top;
+  const colors = ["#d98932", "#e5b449", "#df8299", "#69a982"];
+  const particles = Array.from({ length: 75 }, (_, index) => {
+    const angle = Math.random() * Math.PI * 2;
+    const speed = 45 + Math.random() * Math.min(width, 430) * .53;
+    return { x: Math.cos(angle) * speed, y: Math.sin(angle) * speed, size: 1 + Math.random() * 3, color: colors[index % colors.length] };
+  });
+  const start = performance.now();
+  function frame(now) {
+    const elapsed = (now - start) / 1000;
+    context.clearRect(0, 0, width, height);
+    if (elapsed >= 1.65) return;
+    context.globalAlpha = Math.max(0, 1 - elapsed / 1.65);
+    for (const particle of particles) {
+      context.fillStyle = particle.color;
+      context.beginPath();
+      context.arc(width / 2 + particle.x * elapsed, center + particle.y * elapsed + 45 * elapsed ** 2, particle.size, 0, Math.PI * 2);
+      context.fill();
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+
+function resetCeremony() {
+  lamp.classList.remove("lit");
+  lamp.classList.add("dormant");
+  number.textContent = "15";
+  title.textContent = "一起点亮灯牌";
+  note.textContent = "铮铮，准备好一起倒数了吗？";
+  status.textContent = "";
+  light.hidden = false;
+  light.disabled = false;
+  read.hidden = true;
+}
+function finishCountdown() {
+  number.textContent = "16";
+  lamp.classList.remove("dormant");
+  lamp.classList.add("lit");
+  title.textContent = "16 级，点亮了";
+  note.textContent = "这一刻，留给 jojo 和铮铮。";
+  status.textContent = "16 级灯牌已点亮";
+  light.hidden = true;
+  read.hidden = false;
+  read.focus();
+  celebrate();
+}
+
+document.getElementById("open").addEventListener("click", () => show("ceremony"));
+light.addEventListener("click", () => {
+  light.disabled = true;
+  let remaining = 3;
+  const displayCount = () => {
+    number.textContent = String(remaining);
+    note.textContent = "倒数 " + remaining;
+    status.textContent = String(remaining);
+  };
+  displayCount();
+  const interval = window.setInterval(() => {
+    remaining -= 1;
+    if (remaining > 0) {
+      displayCount();
+    } else {
+      window.clearInterval(interval);
+      finishCountdown();
+    }
+  }, 1000);
+});
+read.addEventListener("click", () => show("letter"));
+document.getElementById("replay").addEventListener("click", () => {
+  resetCeremony();
+  show("ceremony");
+});
+document.getElementById("save-ticket").addEventListener("click", () => {
+  const ticket = document.createElement("canvas");
+  ticket.width = 1000;
+  ticket.height = 480;
+  const pen = ticket.getContext("2d");
+  if (!pen) return;
+
+  pen.fillStyle = "#fff5d9";
+  pen.fillRect(0, 0, 1000, 480);
+  pen.fillStyle = "#f8dc99";
+  pen.fillRect(48, 48, 904, 384);
+  pen.strokeStyle = "#ad7b42";
+  pen.lineWidth = 4;
+  pen.strokeRect(48, 48, 904, 384);
+  pen.setLineDash([12, 12]);
+  pen.beginPath();
+  pen.moveTo(710, 48);
+  pen.lineTo(710, 432);
+  pen.stroke();
+
+  pen.fillStyle = "#634426";
+  pen.font = 'bold 53px "PingFang SC", "Microsoft YaHei", sans-serif';
+  pen.fillText("小岛点灯纪念票", 103, 205);
+  pen.fillStyle = "#3c6649";
+  pen.font = 'bold 39px "PingFang SC", "Microsoft YaHei", sans-serif';
+  pen.fillText("jojo × 铮铮", 103, 291);
+  pen.fillStyle = "#634426";
+  pen.font = "bold 112px sans-serif";
+  pen.fillText("16", 764, 280);
+
+  const link = document.createElement("a");
+  link.href = ticket.toDataURL("image/png");
+  link.download = "jojo-zhengzheng-level16.png";
+  link.click();
+});
+</script>
+</body>
+</html>
