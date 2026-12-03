@@ -17,9 +17,8 @@
   let elapsed = 0;
   let previous = null;
 
-  // Rotate the existing fur and paw pads around the shoulder, with a soft falloff
-  // outside the arm. Cache just the small affected patches for the next wave.
-  function rigPaw(box, shoulder, pad, radius, reach) {
+  // A small wrist turn keeps the head, shoulder and most of the ear still.
+  function rigPaw(box, wrist, pad, radius, reach) {
     const [left, top, w, h] = box;
     const patch = document.createElement("canvas");
     patch.width = w;
@@ -28,11 +27,11 @@
     brush.drawImage(image, left, top, w, h, 0, 0, w, h);
     const pixels = brush.getImageData(0, 0, w, h);
     const weights = new Float32Array(w * h);
-    const axisX = pad[0] - shoulder[0], axisY = pad[1] - shoulder[1];
+    const axisX = pad[0] - wrist[0], axisY = pad[1] - wrist[1];
     const length2 = axisX * axisX + axisY * axisY;
     for (let y = 0; y < h; y++) {
       for (let x = 0; x < w; x++) {
-        const dx = x + left - shoulder[0], dy = y + top - shoulder[1];
+        const dx = x + left - wrist[0], dy = y + top - wrist[1];
         const along = Math.max(0, Math.min(1, (dx * axisX + dy * axisY) / length2));
         const distance = Math.hypot(dx - along * axisX, dy - along * axisY);
         const blend = Math.max(0, Math.min(1, (reach - distance) / (reach - radius)));
@@ -50,14 +49,14 @@
       const result = pen.createImageData(w, h);
       const source = pixels.data, target = result.data;
       target.set(source);
-      const angle = step / angles * .269;
+      const angle = step / angles * (7 * Math.PI / 180);
       const sin = Math.sin(angle), cos = Math.cos(angle) - 1;
       for (let y = 0; y < h; y++) {
-        const dy = y + top - shoulder[1];
+        const dy = y + top - wrist[1];
         for (let x = 0; x < w; x++) {
           const i = y * w + x, weight = weights[i];
           if (!weight) continue;
-          const dx = x + left - shoulder[0];
+          const dx = x + left - wrist[0];
           const sx = Math.max(0, Math.min(w - 1.001, x + weight * (cos * dx + sin * dy)));
           const sy = Math.max(0, Math.min(h - 1.001, y + weight * (cos * dy - sin * dx)));
           const ix = Math.floor(sx), iy = Math.floor(sy);
@@ -80,11 +79,10 @@
     }};
   }
 
-  function wave(t, offset, period, duration, swings) {
-    const phase = ((t + offset) % period) / duration;
+  function wave(t, start) {
+    const phase = ((t - start + 12) % 12) / 1.35;
     if (phase >= 1) return 0;
-    const fade = Math.min(1, phase * 6, (1 - phase) * 6);
-    return fade * fade * (3 - 2 * fade) * Math.sin(phase * tau * swings);
+    return (1 - Math.cos(tau * phase)) / 2;
   }
 
   function shape(color, outline) {
@@ -177,8 +175,8 @@
     }
     previous = now;
     ctx.clearRect(0, 0, width, height);
-    paws[0].draw(wave(elapsed, .23, 7.55, 3.05, 2.5));
-    paws[1].draw(-wave(elapsed, 0, 8.9, 3.6, 2.4));
+    paws[0].draw(wave(elapsed, .4));
+    paws[1].draw(-wave(elapsed, 2.25));
     swallow(elapsed, .75, .90, 151);
     swallow(elapsed, .16, .65, 125);
     for (const leaf of leaves) driftingLeaf(elapsed, leaf);
@@ -192,8 +190,8 @@
       return;
     }
     paws ||= [
-      rigPaw([65, 465, 190, 204], [190, 610], [133, 531], 29, 65),
-      rigPaw([485, 475, 218, 200], [553, 609], [629, 546], 31, 67)
+      rigPaw([95, 494, 99, 111], [156, 563], [133, 531], 17, 35),
+      rigPaw([563, 505, 109, 109], [602, 570], [629, 546], 19, 38)
     ];
     frame = requestAnimationFrame(paint);
   }
